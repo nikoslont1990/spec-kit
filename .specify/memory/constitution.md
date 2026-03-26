@@ -1,50 +1,35 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# AggregateApi Constitution
 
-## Core Principles
+## Core Principles (Minimal Requirements)
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Architecture: Backend (.NET 8)
+- The backend MUST be a .NET 8 Web API project following a layered, testable design: Presentation (Controllers), Application (services), Domain (models/DTOs), Infrastructure (HTTP clients, caching). Use Dependency Injection and public interfaces for service contracts.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. API Contracts & Versioning
+- All public HTTP endpoints MUST have OpenAPI (Swagger) definitions. API contracts use JSON and semantic versioning (MAJOR.MINOR.PATCH). Breaking changes require a MAJOR version bump and documented migration notes.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Frontend: React Native
+- The mobile frontend MUST be implemented with React Native (TypeScript recommended). Communication with the backend is via the defined JSON REST API. Shared DTOs or TypeScript types SHOULD be derived from OpenAPI where feasible.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Testing & CI
+- Unit tests are REQUIRED for business logic; integration tests REQUIRED for key API flows. CI pipelines MUST run linting, tests, and build steps for both backend and frontend on every PR. Tests must pass before merging.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Security & Configuration
+- Secrets and credentials MUST be supplied via environment variables or secure stores (no hard-coded secrets). TLS required for network traffic in non-local environments. Authentication MUST use a documented mechanism (e.g., JWT/OAuth2).
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. Observability & Error Handling
+- API responses MUST include consistent error payloads. Structured logging and basic metrics (request rate, error rate, latency) SHOULD be emitted by the backend.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow (Minimal)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+1. Feature work occurs on short-lived branches; open PRs for review.
+2. Every PR MUST include tests or an acceptance test plan for changed behavior.
+3. Merge gated by passing CI, at least one approving reviewer, and successful OpenAPI validation when API surface changes.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This document defines the minimal, non-negotiable engineering requirements for the AggregateApi project when implementing a .NET 8 backend and React Native frontend.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-03-19 | **Last Amended**: 2026-03-19
+
+<!-- End of minimal constitution -->

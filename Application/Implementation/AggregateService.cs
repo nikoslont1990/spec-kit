@@ -6,7 +6,7 @@ namespace AggregateApi.Application.Implementation
 {
     public class AggregateService(IApiService apiService, ICacheService cacheService) : IAggregateService
     {
-        public async Task<AggregateResponse> GetAggregateDataAsync(string? date, string? sortBy, string? company, string? country,string? category,string url)
+        public async Task<AggregateResponse> GetAggregateDataAsync(string? date, string? sortBy, string? company, string? country,string? category,string? url)
         {
             // Apply default values
             var effectiveDate = date;

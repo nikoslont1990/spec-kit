@@ -1,0 +1,89 @@
+{
+  "countries": [
+    {
+      "id": "usa",
+      "name": "United States",
+      "isoCode": "US",
+      "flag": "🇺🇸",
+      "region": "Americas",
+      "temperatureC": 22,
+      "details": {
+        "description": "The United States is a vast country spanning North America with diverse climates, from tropical Florida to arctic Alaska. Known for innovation, nature reserves, and bustling cities.",
+        "populationApprox": "331M",
+        "sampleForecast": [
+          { "time": "09:00", "tempC": 18 },
+          { "time": "12:00", "tempC": 22 },
+          { "time": "15:00", "tempC": 20 }
+        ]
+      }
+    },
+    {
+      "id": "uk",
+      "name": "United Kingdom",
+      "isoCode": "GB",
+      "flag": "🇬🇧",
+      "region": "Europe",
+      "temperatureC": 15,
+      "details": {
+        "description": "The United Kingdom, comprising England, Scotland, Wales, and Northern Ireland, is famous for its historic landmarks, rolling countryside, and temperate maritime climate.",
+        "populationApprox": "67M",
+        "sampleForecast": [
+          { "time": "09:00", "tempC": 12 },
+          { "time": "12:00", "tempC": 15 },
+          { "time": "15:00", "tempC": 14 }
+        ]
+      }
+    },
+    {
+      "id": "japan",
+      "name": "Japan",
+      "isoCode": "JP",
+      "flag": "🇯🇵",
+      "region": "Asia",
+      "temperatureC": 18,
+      "details": {
+        "description": "Japan is an island nation in East Asia known for its blend of ancient tradition and cutting-edge technology. Four distinct seasons and varied geography make for diverse weather patterns.",
+        "populationApprox": "125M",
+        "sampleForecast": [
+          { "time": "09:00", "tempC": 16 },
+          { "time": "12:00", "tempC": 18 },
+          { "time": "15:00", "tempC": 17 }
+        ]
+      }
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil",
+      "isoCode": "BR",
+      "flag": "🇧🇷",
+      "region": "South America",
+      "temperatureC": 28,
+      "details": {
+        "description": "Brazil is the largest country in South America, featuring the Amazon rainforest, vibrant cities like Rio de Janeiro, and a tropical to subtropical climate.",
+        "populationApprox": "215M",
+        "sampleForecast": [
+          { "time": "09:00", "tempC": 26 },
+          { "time": "12:00", "tempC": 28 },
+          { "time": "15:00", "tempC": 27 }
+        ]
+      }
+    },
+    {
+      "id": "australia",
+      "name": "Australia",
+      "isoCode": "AU",
+      "flag": "🇦🇺",
+      "region": "Oceania",
+      "temperatureC": 25,
+      "details": {
+        "description": "Australia is a vast island continent known for unique wildlife, deserts, beaches, and the Great Barrier Reef. Southern hemisphere seasons are reversed from the north.",
+        "populationApprox": "26M",
+        "sampleForecast": [
+          { "time": "09:00", "tempC": 23 },
+          { "time": "12:00", "tempC": 25 },
+          { "time": "15:00", "tempC": 24 }
+        ]
+      }
+    }
+  ]
+}
