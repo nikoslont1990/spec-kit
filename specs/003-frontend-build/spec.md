@@ -5,6 +5,16 @@
 **Status**: Draft  
 **Input**: User description: "Build a React frontend for an existing .NET 8 backend with CRUD views for resources exposed by the API and navigation between pages"
 
+## Clarifications
+
+### Session 2026-03-26
+
+- Q: Does the React frontend need to meet WCAG accessibility compliance standards? → A: WCAG 2.1 Level AA (full accessibility with keyboard navigation, screen readers, color contrast, focus management, ARIA labels)
+- Q: What is the expected offline capability of the frontend? → A: Full offline support—app caches API responses and allows viewing saved queries and previously fetched results without network; new API calls require connection
+- Q: When should the app automatically clear or invalidate cached data? → A: Time-based expiration—cache entries expire after 24 hours; user can manually clear anytime; hard delete after 30 days regardless
+- Q: What are the minimum browser version support requirements? → A: Modern browsers only—Chrome/Edge 90+, Firefox 88+, Safari 14+; assumes evergreen browser updates; no polyfills needed
+- Q: Should form parameters be reflected in the URL for bookmarking and sharing? → A: URL-synced parameters—form values sync to URL query params; users can bookmark/share links; back-button restores form state
+
 ## User Scenarios & Testing
 
 ### User Story 1 - View Aggregated Data Dashboard (Priority: P1)
@@ -122,6 +132,19 @@ Users accessing the app on mobile, tablet, or desktop devices need a responsive 
 - **FR-012**: Frontend MUST be responsive and usable on screen sizes from 320px (mobile) to 1920px (desktop) width
 - **FR-013**: Frontend MUST use client-side routing to enable navigation between pages without full page reloads
 - **FR-014**: Frontend MUST persist saved queries in browser local storage for offline access and persistence across sessions
+- **FR-015**: Frontend MUST comply with WCAG 2.1 Level AA accessibility standards including keyboard navigation for all interactive elements, screen reader support for all content, minimum 4.5:1 color contrast ratios, and descriptive ARIA labels
+- **FR-016**: Frontend MUST support keyboard-only navigation with visible focus indicators and logical tab order throughout the application
+- **FR-017**: Frontend MUST include semantic HTML and ARIA attributes for screen reader accessibility, particularly for form fields, data tables, and dynamic content updates
+- **FR-018**: Frontend MUST cache API responses (weather, news, Twitter data) locally and display previously fetched results when the backend is unreachable or the user is offline
+- **FR-019**: Frontend MUST display a visual indicator when operating in offline mode and clearly indicate which features require internet connection
+- **FR-020**: Frontend MUST allow users to view all saved queries and previously cached results without an active internet connection
+- **FR-021**: Frontend MUST automatically expire cached API responses after 24 hours and display a "Last updated" timestamp showing when the data was fetched
+- **FR-022**: Frontend MUST provide a manual "Clear Cache" button allowing users to delete all cached results at any time
+- **FR-023**: Frontend MUST automatically delete all cached data after 30 days regardless of when it was last accessed or refreshed
+- **FR-024**: Frontend MUST be compatible with Chrome/Edge 90+, Firefox 88+, and Safari 14+ and use only native APIs available in these browser versions (no polyfills or transpilation to ES5)
+- **FR-025**: Frontend MUST sync form parameter values to URL query parameters (e.g., `?date=2024-01-01&company=Apple`) and restore form state from URL on page load
+- **FR-026**: Frontend MUST allow users to bookmark and share URLs containing query parameters; shared links restore all parameters when opened in a new browser/device
+- **FR-027**: Frontend MUST implement browser back-button navigation that restores previous form parameter values from URL history
 
 ### Key Entities
 
@@ -145,6 +168,11 @@ Users accessing the app on mobile, tablet, or desktop devices need a responsive 
 - **SC-008**: Component render performance maintains 60fps frame rate during user interactions (scrolling, typing, button clicks)
 - **SC-009**: Code achieves minimum 80% test coverage for components and utility functions
 - **SC-010**: Documentation is complete for component APIs, utility functions, and setup/development instructions for new contributors
+- **SC-011**: Application passes automated WCAG 2.1 Level AA accessibility audit (axe-core, Lighthouse, WAVE tools) with zero critical and high-priority violations
+- **SC-012**: Application successfully displays cached results when backend API is unreachable and clearly indicates offline status to the user; offline features work 100% reliably with data cached within the last 30 days
+- **SC-013**: Cache expiration works correctly: entries are marked stale after 24 hours, hard-deleted after 30 days, and can be manually cleared by user with single click; timestamp accuracy is within 1 minute
+- **SC-014**: Application functions correctly and passes all tests in Chrome 90+, Firefox 88+, Safari 14+, and Edge 90+; zero browser-specific rendering or functionality issues
+- **SC-015**: URL query parameters accurately reflect all form values; bookmarked/shared links restore exact form state 100% reliably; browser back-button navigation works correctly for at least 5 sequential parameter changes
 
 ## Assumptions
 
