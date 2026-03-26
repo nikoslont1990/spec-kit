@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AggregateApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c935dc33c103b095e930127182601d30ccbd6398")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0b891bbf73595169f3c85eb1705e82504bbc8838")]
 [assembly: System.Reflection.AssemblyProductAttribute("AggregateApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AggregateApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
