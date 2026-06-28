@@ -1,58 +1,50 @@
 {
-  "name": "modern-weather-landing",
-  "version": "1.0.0",
-  "description": "Modern Weather Landing - sleek React Native frontend with mock data",
-  "main": "node_modules/expo/AppEntry.js",
+  "name": "modern-weather",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
   "scripts": {
-    "start": "expo start",
-    "start:web": "expo start --web",
-    "build:web": "expo export:web",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
     "test": "jest",
     "test:watch": "jest --watch",
-    "lint": "eslint app/ || true",
-    "format": "prettier --write app/"
+    "test:coverage": "jest --coverage",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\"",
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@expo/metro-runtime": "~3.1.3",
-    "@react-navigation/native": "^6.1.0",
-    "@react-navigation/stack": "^6.3.0",
-    "expo": "^50.0.0",
-    "react": "^18.2.0",
-    "react-dom": "18.2.0",
-    "react-native": "^0.73.0",
-    "react-native-safe-area-context": "^4.7.0",
-    "react-native-screens": "^3.29.0",
-    "react-native-web": "~0.19.6"
+    "axios": "^1.13.6",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router-dom": "^6.30.3"
   },
   "devDependencies": {
-    "@testing-library/react-native": "^12.0.0",
-    "@types/jest": "^29.5.0",
-    "@types/react": "^18.2.0",
-    "@types/react-native": "^0.72.0",
-    "eslint": "^8.50.0",
-    "jest": "^29.7.0",
-    "jest-expo": "^50.0.0",
-    "prettier": "^3.0.0",
-    "typescript": "^5.2.0"
-  },
-  "expo": {
-    "name": "Modern Weather Landing",
-    "slug": "modern-weather-landing",
-    "version": "1.0.0",
-    "assetBundlePatterns": [
-      "**/*"
-    ],
-    "ios": {
-      "supportsTabletMode": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./app/assets/adaptive-icon.png",
-        "backgroundColor": "#FFFFFF"
-      }
-    },
-    "web": {
-      "favicon": "./app/assets/favicon.png"
-    }
+    "@eslint/js": "^9.39.4",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.12.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "autoprefixer": "^10.4.27",
+    "axe-core": "^4.11.1",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "jest": "^30.3.0",
+    "jest-axe": "^10.0.0",
+    "msw": "^2.12.14",
+    "postcss": "^8.5.8",
+    "prettier": "^3.8.1",
+    "tailwindcss": "^3.4.19",
+    "ts-jest": "^29.4.6",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.57.0",
+    "vite": "^8.0.1"
   }
 }

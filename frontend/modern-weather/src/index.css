@@ -99,6 +99,7 @@
     @apply focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary-500;
   }
 }
+  :root {
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -110,6 +111,11 @@
     font-size: 16px;
   }
 }
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+
 
 @media (prefers-color-scheme: dark) {
   :root {

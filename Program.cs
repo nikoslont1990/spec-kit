@@ -16,10 +16,28 @@ namespace AggregateApi
             builder.Services.AddControllers();
             builder.Services.AddMemoryCache();
             builder.Services.AddHttpClient();
-            builder.Services.AddHttpClient("Web_Api_Client", config =>
+                builder.Services.AddHttpClient<WeatherClient>(client =>
             {
-                var url = "http://api.weatherapi.com/v1/current.json?key=efb1e101a69f4fc4b93132147251101";
-                config.BaseAddress = new Uri(url);
+                client.BaseAddress = new Uri(builder.Configuration["Apis:Weather:BaseUrl"]);
+            });
+
+            builder.Services.Configure<WeatherApiOptions>(
+            builder.Configuration.GetSection("Apis:Weather"));
+
+            builder.Services.Configure<NewsApiOptions>(
+            builder.Configuration.GetSection("Apis:News"));builder.Services.Configure<WeatherApiOptions>(
+            builder.Configuration.GetSection("Apis:Weather"));
+
+            builder.Services.Configure<NewsApiOptions>(
+            builder.Configuration.GetSection("Apis:News"));
+            builder.Services.AddHttpClient<NewsClient>(client =>
+            {
+            client.BaseAddress = new Uri(builder.Configuration["Apis:News:BaseUrl"]);
+            });
+
+            builder.Services.AddHttpClient<TwitterClient>(client =>
+            {
+                client.BaseAddress = new Uri(builder.Configuration["Apis:Twitter:BaseUrl"]);
             });
 
             builder.Services.AddScoped<ICacheService, CacheService>();

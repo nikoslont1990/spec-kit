@@ -1,0 +1,123 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "My API",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/Aggregate": {
+      "get": {
+        "tags": [
+          "Aggregate"
+        ],
+        "summary": "Fetches weather and news data from external APIs",
+        "description": "This endpoint calls two external APIs (weather and news), handles them asynchronously, and returns an aggregate response with weather and news data.",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "description": "The date for the news articles (used for filtering).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "description": "Field to sort news articles by.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "popularity"
+            }
+          },
+          {
+            "name": "company",
+            "in": "query",
+            "description": "Filter the news data by company'.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "Apple"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "description": "Filter weather by country.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "Greece"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "description": "Category of news for selectedS country.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "business"
+            }
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "description": "Url fot twitter api.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "https://twitter.com/Interior/status/507185938620219395"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AggregateResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AggregateResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AggregateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AggregateResponse": {
+        "type": "object",
+        "properties": {
+          "weatherApiData": {
+            "nullable": true
+          },
+          "newsApiData": {
+            "nullable": true
+          },
+          "newsApiCategoryData": {
+            "nullable": true
+          },
+          "twitterData": {
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -30,9 +30,6 @@ C:\pluralsight\AggregateApi\AggregateApi\obj\Debug\net8.0\AggregateApi.pdb
 C:\pluralsight\AggregateApi\AggregateApi\obj\Debug\net8.0\AggregateApi.genruntimeconfig.cache
 C:\pluralsight\AggregateApi\AggregateApi\obj\Debug\net8.0\ref\AggregateApi.dll
 C:\pluralsight\AggregateApi\AggregateApi\obj\Debug\net8.0\rpswa.dswa.cache.json
-C:\pluralsight\AggregateApi\AggregateApi\bin\Debug\net8.0\frontend\modern-weather\.eslintrc.json
-C:\pluralsight\AggregateApi\AggregateApi\bin\Debug\net8.0\frontend\modern-weather\app.json
-C:\pluralsight\AggregateApi\AggregateApi\bin\Debug\net8.0\frontend\modern-weather\app\fixtures\countries.json
 C:\pluralsight\AggregateApi\AggregateApi\bin\Debug\net8.0\frontend\modern-weather\package.json
 C:\pluralsight\AggregateApi\AggregateApi\bin\Debug\net8.0\frontend\modern-weather\tsconfig.json
 C:\pluralsight\AggregateApi\AggregateApi\bin\Debug\net8.0\spec-kit\docs\docfx.json
@@ -49,3 +46,10 @@ C:\pluralsight\AggregateApi\AggregateApi\obj\Debug\net8.0\rjsmcshtml.dswa.cache.
 C:\pluralsight\AggregateApi\AggregateApi\obj\Debug\net8.0\staticwebassets.build.json.cache
 C:\pluralsight\AggregateApi\AggregateApi\obj\Debug\net8.0\staticwebassets.build.endpoints.json
 C:\pluralsight\AggregateApi\AggregateApi\bin\Debug\net8.0\frontend\modern-weather\package-lock.json
+C:\pluralsight\AggregateApi\AggregateApi\bin\Debug\net8.0\frontend\modern-weather\tsconfig.app.json
+C:\pluralsight\AggregateApi\AggregateApi\bin\Debug\net8.0\frontend\modern-weather\tsconfig.node.json
+C:\pluralsight\AggregateApi\AggregateApi\bin\Debug\net8.0\spec-kit\presets\catalog.community.json
+C:\pluralsight\AggregateApi\AggregateApi\bin\Debug\net8.0\spec-kit\presets\catalog.json
+C:\pluralsight\AggregateApi\AggregateApi\bin\Debug\net8.0\specs\002-response-dashboard\.speckit.json
+C:\pluralsight\AggregateApi\AggregateApi\obj\Debug\net8.0\AggregateApi.sourcelink.json
+C:\pluralsight\AggregateApi\AggregateApi\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
